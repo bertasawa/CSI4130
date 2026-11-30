@@ -1,41 +1,100 @@
-# CSI4130
 
 # Adaptive AI Study Assistant Using RAG and Personalized Learning
 
+## StudyAI
+
+**Author:** Berta Sawa  
+**Course:** CSI 4130 - Artificial Intelligence
+
+## Presentation Video
+
+[Watch Presentation Recording](Final%20Presentation%20Recorded.mp4)
+
 ## Project Overview
-This project aims to develop an AI-powered study assistant that helps students prepare for exams by generating personalized practice questions from their lecture materials.
 
-Unlike traditional AI quiz generators, this application will use Retrieval-Augmented Generation (RAG) and adaptive learning techniques to create questions based on uploaded course materials and adjust future questions according to student performance.
+StudyAI is an AI-powered study assistant that helps students learn from their uploaded study materials. It uses Retrieval-Augmented Generation (RAG) to provide document-based answers and adaptive learning to generate personalized practice quizzes.
 
-## Problem Statement
-Students often spend significant time creating study materials and identifying which topics they need to review. Traditional study tools typically provide the same questions regardless of a student's understanding.
+## Features
 
-This project aims to address this problem by developing an AI system that identifies students' weak areas and automatically generates targeted practice questions to improve their understanding.
+- PDF upload and text extraction
+- AI-generated answers with page citations
+- Retrieved source excerpts
+- Interactive multiple-choice quizzes
+- Automatic grading and explanations
+- Weak-topic identification
+- Adaptive quiz difficulty
+- Study progress dashboard
+- Local AI processing without a paid API
 
-## Proposed Method
-The application will be developed using Python, Flask, and React.
+## Technologies Used
 
-The system will:
+- Python
+- Streamlit
+- PyPDF
+- Scikit-learn
+- TF-IDF and cosine similarity
+- Ollama
+- Llama 3.1 8B
 
-1. Allow students to upload lecture notes in PDF format.
-2. Extract and process text from uploaded documents.
-3. Use Retrieval-Augmented Generation (RAG) to retrieve relevant information from the lecture materials.
-4. Integrate a LLM API to generate multiple-choice practice questions and explanations.
-5. Track student performance and identify topics where additional practice is needed.
-6. Implement an adaptive learning algorithm that adjusts question selection and difficulty based on previous answers.
+## Installation and Setup
 
-The project will also compare traditional LLM-based question generation with RAG-based generation to evaluate answer accuracy, relevance, and quality.
+1. Clone the repository:
 
-## Data Sources
-The project will use educational materials such as lecture notes, publicly available course documents, and sample study materials.
+   ```
+   git clone https://github.com/bertasawa/CSI4130.git
+   cd CSI4130
+   ```
 
-Student quiz responses will be used to evaluate performance and test the adaptive learning system. A manually reviewed set of generated questions will be used to evaluate question quality and accuracy.
+2. Create and activate a virtual environment:
 
-## Technologies
-- **Python:** Backend development and AI processing
-- **Flask:** Backend API
-- **React:** User interface
-- **LLM API:** AI-generated questions and explanations
-- **RAG:** Retrieval of relevant lecture content
-- **PyMuPDF:** PDF text extraction
-- **SQLite:** Storage of questions and student performance
+   ```
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the required libraries:
+
+   ```
+   pip install -r requirements.txt
+   ```
+
+4. Install Ollama from https://ollama.com/download and make sure it is running.
+
+5. Download the AI model:
+
+   ```
+   ollama pull llama3.1:8b
+   ```
+
+6. Run the application:
+
+   ```
+   streamlit run app.py
+   ```
+
+## How to Use
+
+1. Upload a PDF containing study material.
+2. Ask questions using the AI Tutor tab.
+3. Generate and complete a practice quiz.
+4. Review your score and personalized recommendations.
+5. Generate another quiz based on your previous performance.
+6. View your quiz performance in the Study Progress tab.
+
+## Evaluation Results
+
+| Metric | Baseline | RAG |
+|---|---|---|
+| Accuracy | 40% | 100% |
+| Average Response Time | 11.78 s | 5.85 s |
+| Correct Page Citations | 0/5 | 5/5 |
+
+These results are based on five evaluation questions using a single study document.
+
+## Limitations
+
+AI-generated answers and quizzes may contain inaccuracies. Study progress is stored during the current session, and performance depends on the user's hardware.
+
+## Final Report
+
+[View Final Report](Final%20Report.pdf)
